@@ -1,0 +1,82 @@
+#VRML_SIM R2025a utf8
+
+# nao_space_stage.wbt
+# Author: Ahtesham Khan
+# Date: April 2026
+#
+# Webots world file for the NAO space dance routine.
+# Uses a space/sci-fi environment with a dark starfield background
+# and a flat metallic floor resembling a moon or space station surface.
+# The NAO robot performs a 5-movement dance routine at the centre.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/softbank/nao/protos/Nao.proto"
+
+WorldInfo {
+  info [
+    "NAO Humanoid Robot Dance Routine — Space Stage"
+    "Author: Ahtesham Khan — University of Hertfordshire"
+    "5-movement choreographed routine on a space/moon stage."
+    "Movements: SideStep+Wave, Kick+Spin, Triple Wipe, Turn+Step, March+TaiChi."
+  ]
+  title "NAO Dance Routine — Space Stage"
+  basicTimeStep 40
+  contactProperties [
+    ContactProperties {
+      material1 "NAO foot material"
+      coulombFriction [ 7 ]
+      bounce 0.3
+      bounceVelocity 0.003
+    }
+  ]
+}
+
+Viewpoint {
+  orientation -0.3 0.2 0.93 1.8
+  position 0 -4 3
+  follow "NAO"
+}
+
+# Dark space/night sky background
+TexturedBackground {
+  texture "stars"
+  skybox FALSE
+}
+
+TexturedBackgroundLight {
+  texture "stars"
+}
+
+# ---- Space station metallic floor ----
+# Grey flat floor resembling a moon surface or space station deck
+Floor {
+  translation 0 0 0
+  size 10 10
+  tileSize 0.5 0.5
+  appearance PBRAppearance {
+    baseColor 0.3 0.3 0.35
+    roughness 0.6
+    metalness 0.8
+  }
+}
+
+# ---- Subtle ambient lighting for space atmosphere ----
+PointLight {
+  attenuation 0 0 1
+  color 0.5 0.7 1.0
+  intensity 2.0
+  location 0 5 0
+  castShadows TRUE
+}
+
+# ---- NAO Robot — centre of space stage ----
+DEF NAO Nao {
+  translation 0 0.334 0
+  rotation 0 1 0 0
+  name "NAO"
+  controller "nao_dance_space"
+  selfCollision FALSE
+  version "V5 (red)"
+}
